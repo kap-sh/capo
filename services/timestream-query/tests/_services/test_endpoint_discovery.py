@@ -524,6 +524,79 @@ def test_a_late_refresh_does_not_bring_back_a_replaced_endpoint(
     ]
 
 
+def test_a_failed_refresh_uses_the_endpoint_another_call_found(
+    make_client: MakeClient, service: FakeTimestream, clock: Clock
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    clock.now += 59 * MINUTE
+    service.calls.clear()
+
+    def move() -> None:
+        service.cell = CELL_2
+        in_another_thread(client.cancel_query)()
+
+    service.discovery_replies = [error(400, "AccessDeniedException")]
+    service.meanwhile["DescribeEndpoints"] = move
+    client.cancel_query(retry_max_attempts=1)
+    assert service.calls == [
+        DISCOVERY,
+        (CELL_1, "CancelQuery"),
+        DISCOVERY,
+        (CELL_2, "CancelQuery"),
+        (CELL_2, "CancelQuery"),
+    ]
+
+
+def test_a_failed_refresh_does_not_use_an_endpoint_that_stopped_working(
+    make_client: MakeClient, service: FakeTimestream, clock: Clock
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    clock.now += 59 * MINUTE
+    service.calls.clear()
+
+    def move() -> None:
+        service.cell = CELL_2
+        with pytest.raises(InvalidEndpointException):
+            in_another_thread(lambda: client.cancel_query(retry_max_attempts=1))()
+
+    service.discovery_replies = [error(400, "AccessDeniedException")]
+    service.meanwhile["DescribeEndpoints"] = move
+    with pytest.raises(UnknownServiceError, match="AccessDeniedException"):
+        client.cancel_query()
+    assert service.calls == [DISCOVERY, (CELL_1, "CancelQuery")]
+
+
+def test_a_late_first_discovery_does_not_bring_back_a_dropped_endpoint(
+    make_client: MakeClient, service: FakeTimestream
+) -> None:
+    client = make_client()
+
+    def move() -> None:
+        # The first discovery already got cell 1 as its answer. Another call gets it too,
+        # and finds out that it stopped working.
+        service.advertised = [CELL_1]
+        service.cell = CELL_2
+        with pytest.raises(InvalidEndpointException):
+            in_another_thread(lambda: client.cancel_query(retry_max_attempts=1))()
+        service.advertised = [CELL_2]
+        service.meanwhile["CancelQuery"] = in_another_thread(client.cancel_query)
+
+    service.meanwhile["DescribeEndpoints"] = move
+    client.cancel_query()
+    assert service.calls == [
+        DISCOVERY,
+        DISCOVERY,
+        (CELL_1, "CancelQuery"),
+        (CELL_1, "CancelQuery"),
+        # The third call, while the first one waits for its error.
+        DISCOVERY,
+        (CELL_2, "CancelQuery"),
+        (CELL_2, "CancelQuery"),
+    ]
+
+
 def test_a_late_error_does_not_drop_the_new_endpoint(
     make_client: MakeClient, service: FakeTimestream
 ) -> None:

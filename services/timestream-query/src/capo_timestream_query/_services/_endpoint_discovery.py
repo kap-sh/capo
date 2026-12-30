@@ -42,8 +42,9 @@ CacheKey = tuple[str | None, str | None, bool | None, bool | None]
 
 @dataclass
 class _CachedEndpoint:
-    url: str
-    refresh_at: float
+    # None until one is discovered.
+    url: str | None = None
+    refresh_at: float = 0.0
 
 
 class EndpointCache:
@@ -56,40 +57,41 @@ class EndpointCache:
     # Seconds to wait before asking again when a refresh fails.
     REFRESH_RETRY_DELAY: float = 60.0
 
-    def __init__(self, clock: Callable[[], float] = time.time) -> None:
+    def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
         self._clock = clock
         self._endpoints: OrderedDict[CacheKey, _CachedEndpoint] = OrderedDict()
         self._lock: threading.Lock = threading.Lock()
 
-    def lookup(self, key: CacheKey) -> tuple[str | None, bool]:
-        """Return the cached URL, and whether the caller has to discover a new one.
+    def lookup(self, key: CacheKey) -> tuple[_CachedEndpoint, bool]:
+        """Return the cached endpoint, and whether the caller has to discover a new one.
 
         Only one caller is told to refresh an endpoint. The others get the old one meanwhile.
         """
         with self._lock:
-            endpoint = self._endpoints.get(key)
-            if endpoint is None:
-                return None, True
-            self._endpoints.move_to_end(key)
-            now = self._clock()
-            if now < endpoint.refresh_at:
-                return endpoint.url, False
-            endpoint.refresh_at = now + self.REFRESH_RETRY_DELAY
-            return endpoint.url, True
-
-    def store(self, key: CacheKey, url: str, *, ttl: float, old: str | None) -> str:
-        """Cache a URL in place of ``old`` and return the one to use. ``ttl`` is in seconds."""
-        with self._lock:
-            current = self._endpoints.get(key)
-            if (current and current.url) != old:
-                # Another call dropped or replaced it meanwhile, so it knows better.
-                return current.url if current else url
-            self._endpoints[key] = _CachedEndpoint(
-                url, refresh_at=self._clock() + ttl * self.REFRESH_AFTER
-            )
+            endpoint = self._endpoints.setdefault(key, _CachedEndpoint())
             self._endpoints.move_to_end(key)
             if len(self._endpoints) > self.CAPACITY:
                 self._endpoints.popitem(last=False)
+            now = self._clock()
+            if now < endpoint.refresh_at:
+                return endpoint, False
+            if endpoint.url is not None:
+                endpoint.refresh_at = now + self.REFRESH_RETRY_DELAY
+            return endpoint, True
+
+    def store(
+        self, key: CacheKey, url: str, *, ttl: float, old: _CachedEndpoint
+    ) -> str:
+        """Cache a URL in place of ``old``, the entry ``lookup`` returned, and return the one
+        to use. ``ttl`` is in seconds."""
+        with self._lock:
+            current = self._endpoints.get(key)
+            if current is not old:
+                # Another call dropped or replaced it meanwhile, so it knows better.
+                return current.url if current and current.url else url
+            self._endpoints[key] = _CachedEndpoint(
+                url, refresh_at=self._clock() + ttl * self.REFRESH_AFTER
+            )
             return url
 
     def discard(self, key: CacheKey, url: str) -> None:
@@ -110,7 +112,7 @@ def _store_first(
     cache: EndpointCache,
     key: CacheKey,
     output: capo_timestream_query.types.describe_endpoints_response.DescribeEndpointsResponse,
-    old: str | None,
+    old: _CachedEndpoint,
 ) -> str:
     if not output["endpoints"]:
         raise EndpointError("DescribeEndpoints returned no endpoints")
@@ -167,13 +169,16 @@ def discover_endpoint(cache: EndpointCache) -> Interceptor[TInput, TOutput]:
                 options, credentials_provider=StaticAwsCredentialsProvider(credentials)
             )
         key = _cache_key(options, access_key)
-        url, must_discover = cache.lookup(key)
+        endpoint, must_discover = cache.lookup(key)
+        url = endpoint.url
         if must_discover:
             try:
                 output, response = describe_endpoints(options, {})
                 response.close()
-                url = _store_first(cache, key, output, old=url)
+                url = _store_first(cache, key, output, old=endpoint)
             except Exception as exc:
+                # Another call may have dropped or replaced the old endpoint meanwhile.
+                url = cache.lookup(key)[0].url
                 if url is None:
                     raise
                 _log_failed_refresh(url, exc)
@@ -217,13 +222,16 @@ def adiscover_endpoint(cache: EndpointCache) -> AsyncInterceptor[TInput, TOutput
                 options, credentials_provider=StaticAwsCredentialsProvider(credentials)
             )
         key = _cache_key(options, access_key)
-        url, must_discover = cache.lookup(key)
+        endpoint, must_discover = cache.lookup(key)
+        url = endpoint.url
         if must_discover:
             try:
                 output, response = await async_describe_endpoints(options, {})
                 await response.aclose()
-                url = _store_first(cache, key, output, old=url)
+                url = _store_first(cache, key, output, old=endpoint)
             except Exception as exc:
+                # Another call may have dropped or replaced the old endpoint meanwhile.
+                url = cache.lookup(key)[0].url
                 if url is None:
                     raise
                 _log_failed_refresh(url, exc)
