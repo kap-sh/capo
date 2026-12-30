@@ -4,13 +4,21 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
 
 import pytest
 from zapros import AsyncBaseHandler, BaseHandler, Request, Response
 
-from capo_timestream_query import AsyncTimestreamQueryClient, TimestreamQueryClient
+from capo_timestream_query import (
+    AsyncTimestreamQueryClient,
+    Credentials,
+    CredentialsProvider,
+    StaticAwsCredentialsProvider,
+    TimestreamQueryClient,
+)
 from capo_timestream_query._rule_engine._endpoint_runtime import EndpointError
 from capo_timestream_query._services import _pipeline
 from capo_timestream_query._services._aws_config import load_aws_settings
@@ -28,6 +36,14 @@ DISCOVERY = (REGIONAL, "DescribeEndpoints")
 MINUTE = 60.0
 
 
+def reply(status: int, body: dict[str, Any]) -> Response:
+    return Response(status, content=json.dumps(body).encode())
+
+
+def error(status: int, code: str) -> Response:
+    return reply(status, {"__type": code, "Message": code})
+
+
 class FakeTimestream(BaseHandler, AsyncBaseHandler):
     """Regional hosts only know ``DescribeEndpoints``; the other operations need the
     cell that serves the account."""
@@ -37,43 +53,43 @@ class FakeTimestream(BaseHandler, AsyncBaseHandler):
         """The cell that serves the account."""
         self.advertised: list[str] | None = None
         """What ``DescribeEndpoints`` returns, when it isn't ``cell``."""
-        self.discovery_errors: list[tuple[int, str]] = []
-        """What the next ``DescribeEndpoints`` calls fail with."""
+        self.discovery_replies: list[Response] = []
+        """What the next ``DescribeEndpoints`` calls get instead."""
+        self.invalid_endpoint: Callable[[], Response] = lambda: error(
+            421, "InvalidEndpointException"
+        )
+        """What a cell answers when it doesn't serve the account."""
+        self.meanwhile: dict[str, Callable[[], Any]] = {}
+        """What happens, once, between the service's answer to an operation and its arrival."""
         self.calls: list[tuple[str, str]] = []
         self.requests: list[Request] = []
 
     def handle(self, request: Request) -> Response:
-        host = request.url.hostname
         operation = request.headers["X-Amz-Target"].partition(".")[2]
-        self.calls.append((host, operation))
+        self.calls.append((request.url.hostname, operation))
         self.requests.append(request)
-        if operation == "DescribeEndpoints":
-            if self.discovery_errors:
-                return self._error(*self.discovery_errors.pop(0))
-            addresses = [self.cell] if self.advertised is None else self.advertised
-            return self._json(
-                200,
-                {
-                    "Endpoints": [
-                        {"Address": address, "CachePeriodInMinutes": 60}
-                        for address in addresses
-                    ]
-                },
-            )
-        if "cell" not in host and "localhost" not in host:
-            return self._error(400, "UnknownOperationException")
-        if "cell" in host and host != self.cell:
-            return self._error(421, "InvalidEndpointException")
-        return self._json(200, {"CancellationMessage": "cancelled"})
+        response = self._response(request.url.hostname, operation)
+        self.meanwhile.pop(operation, lambda: None)()
+        return response
 
     async def ahandle(self, request: Request) -> Response:
         return self.handle(request)
 
-    def _error(self, status: int, code: str) -> Response:
-        return self._json(status, {"__type": code, "Message": code})
-
-    def _json(self, status: int, body: dict[str, Any]) -> Response:
-        return Response(status, content=json.dumps(body).encode())
+    def _response(self, host: str, operation: str) -> Response:
+        if operation == "DescribeEndpoints":
+            if self.discovery_replies:
+                return self.discovery_replies.pop(0)
+            addresses = [self.cell] if self.advertised is None else self.advertised
+            endpoints = [
+                {"Address": address, "CachePeriodInMinutes": 60}
+                for address in addresses
+            ]
+            return reply(200, {"Endpoints": endpoints})
+        if "cell" not in host and "localhost" not in host:
+            return error(400, "UnknownOperationException")
+        if "cell" in host and host != self.cell:
+            return self.invalid_endpoint()
+        return reply(200, {"CancellationMessage": "cancelled"})
 
 
 class Clock:
@@ -86,30 +102,30 @@ class Clock:
 
 class SyncCalls:
     def __init__(self, service: FakeTimestream, clock: Clock, **config: Any) -> None:
-        self._client = TimestreamQueryClient(http_handler=service, **config)
-        self._client._endpoint_cache = EndpointCache(clock)
+        self.client = TimestreamQueryClient(http_handler=service, **config)
+        self.client._endpoint_cache._clock = clock
 
     def cancel_query(self, **config_overrides: Any) -> Any:
         overrides: Any = config_overrides
-        return self._client.cancel_query(query_id="q", config_overrides=overrides)
+        return self.client.cancel_query(query_id="q", config_overrides=overrides)
 
     def describe_endpoints(self) -> Any:
-        return self._client.describe_endpoints()
+        return self.client.describe_endpoints()
 
 
 class AsyncCalls:
     def __init__(self, service: FakeTimestream, clock: Clock, **config: Any) -> None:
-        self._client = AsyncTimestreamQueryClient(http_handler=service, **config)
-        self._client._endpoint_cache = EndpointCache(clock)
+        self.client = AsyncTimestreamQueryClient(http_handler=service, **config)
+        self.client._endpoint_cache._clock = clock
 
     def cancel_query(self, **config_overrides: Any) -> Any:
         overrides: Any = config_overrides
         return asyncio.run(
-            self._client.cancel_query(query_id="q", config_overrides=overrides)
+            self.client.cancel_query(query_id="q", config_overrides=overrides)
         )
 
     def describe_endpoints(self) -> Any:
-        return asyncio.run(self._client.describe_endpoints())
+        return asyncio.run(self.client.describe_endpoints())
 
 
 MakeClient = Callable[..., "SyncCalls | AsyncCalls"]
@@ -136,7 +152,7 @@ def clock() -> Clock:
     return Clock()
 
 
-@pytest.fixture(params=[SyncCalls, AsyncCalls], ids=["sync", "async"])
+@pytest.fixture(params=[SyncCalls, AsyncCalls])
 def make_client(
     request: pytest.FixtureRequest, service: FakeTimestream, clock: Clock
 ) -> MakeClient:
@@ -217,7 +233,7 @@ def test_a_failed_refresh_keeps_the_old_endpoint_for_a_while(
     service.calls.clear()
 
     clock.now += 61 * MINUTE
-    service.discovery_errors = [(400, "AccessDeniedException")]
+    service.discovery_replies = [error(400, "AccessDeniedException")]
     client.cancel_query()
     client.cancel_query()
     assert service.calls == [
@@ -235,7 +251,7 @@ def test_a_failed_refresh_keeps_the_old_endpoint_for_a_while(
 def test_an_error_from_the_first_discovery_is_raised(
     make_client: MakeClient, service: FakeTimestream
 ) -> None:
-    service.discovery_errors = [(400, "AccessDeniedException")]
+    service.discovery_replies = [error(400, "AccessDeniedException")]
     with pytest.raises(UnknownServiceError, match="AccessDeniedException"):
         make_client().cancel_query()
     assert service.calls == [DISCOVERY]
@@ -244,7 +260,7 @@ def test_an_error_from_the_first_discovery_is_raised(
 def test_a_throttled_discovery_is_retried(
     make_client: MakeClient, service: FakeTimestream
 ) -> None:
-    service.discovery_errors = [(400, "ThrottlingException")]
+    service.discovery_replies = [error(400, "ThrottlingException")]
     make_client().cancel_query()
     assert service.calls == [DISCOVERY, DISCOVERY, (CELL_1, "CancelQuery")]
 
@@ -257,9 +273,22 @@ def test_no_endpoints_is_an_error(
         make_client().cancel_query()
 
 
+@pytest.mark.parametrize(
+    "answer",
+    [
+        # The status in the model, and the one in the API reference.
+        lambda: error(421, "InvalidEndpointException"),
+        lambda: error(400, "InvalidEndpointException"),
+        # Without the modeled error the status has to do.
+        lambda: Response(421, content=b""),
+        lambda: Response(421, content=b"<html>Misdirected Request</html>"),
+    ],
+    ids=["421", "400", "421-empty", "421-html"],
+)
 def test_an_invalid_endpoint_is_replaced_and_the_call_retried(
-    make_client: MakeClient, service: FakeTimestream
+    make_client: MakeClient, service: FakeTimestream, answer: Callable[[], Response]
 ) -> None:
+    service.invalid_endpoint = answer
     client = make_client()
     client.cancel_query()
     service.cell = CELL_2
@@ -308,8 +337,6 @@ def test_a_custom_endpoint_keeps_the_invalid_endpoint_error(
 def test_each_access_key_has_its_own_endpoint(
     make_client: MakeClient, service: FakeTimestream
 ) -> None:
-    from capo_timestream_query._auth._providers import StaticAwsCredentialsProvider
-
     client = make_client()
     client.cancel_query()
     service.calls.clear()
@@ -343,37 +370,189 @@ def test_fips_applies_to_the_discovery_request(
     ]
 
 
-def _key(access_key: str) -> tuple[str, str, bool, bool]:
-    return (access_key, "us-east-1", False, False)
+class RotatingCredentials(CredentialsProvider):
+    """Returns another access key every time it is asked."""
+
+    def __init__(self) -> None:
+        self.resolved = 0
+
+    def resolve_identity(self) -> Credentials:
+        self.resolved += 1
+        return {"access_key": f"AK{self.resolved}", "secret_key": "s"}
 
 
-def test_only_one_caller_is_asked_to_refresh() -> None:
-    clock = Clock()
-    cache = EndpointCache(clock)
-    cache.store(_key("AK1"), "https://old", ttl=60 * MINUTE)
+def signed_by(service: FakeTimestream) -> list[str]:
+    """The access keys the requests are signed with."""
+    credentials = re.compile(r"Credential=(\w+)/")
+    keys: list[str] = []
+    for request in service.requests:
+        match = credentials.search(request.headers["Authorization"])
+        assert match is not None
+        keys.append(match[1])
+    return keys
+
+
+def test_an_attempt_uses_the_same_credentials_throughout(
+    make_client: MakeClient, service: FakeTimestream
+) -> None:
+    make_client(
+        credentials=None, credentials_provider=RotatingCredentials()
+    ).cancel_query()
+    assert service.calls == [DISCOVERY, (CELL_1, "CancelQuery")]
+    assert signed_by(service) == ["AK1", "AK1"]
+
+
+def test_a_retry_resolves_the_credentials_again(
+    make_client: MakeClient, service: FakeTimestream
+) -> None:
+    service.discovery_replies = [error(400, "ThrottlingException")]
+    make_client(
+        credentials=None, credentials_provider=RotatingCredentials()
+    ).cancel_query()
+    assert service.calls == [DISCOVERY, DISCOVERY, (CELL_1, "CancelQuery")]
+    assert signed_by(service) == ["AK1", "AK2", "AK2"]
+
+
+NOT_HOSTNAMES = [f"http://{CELL_1}", f"{CELL_1}/path", f"user@{CELL_1}", ""]
+
+
+@pytest.mark.parametrize("address", NOT_HOSTNAMES)
+def test_an_address_that_is_not_a_hostname_is_an_error(
+    make_client: MakeClient, service: FakeTimestream, address: str
+) -> None:
+    service.advertised = [address]
+    with pytest.raises(EndpointError, match="invalid address"):
+        make_client().cancel_query()
+    assert service.calls == [DISCOVERY]
+
+
+@pytest.mark.parametrize("address", NOT_HOSTNAMES)
+def test_an_address_that_is_not_a_hostname_does_not_replace_an_endpoint(
+    make_client: MakeClient, service: FakeTimestream, clock: Clock, address: str
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    service.calls.clear()
 
     clock.now += 59 * MINUTE
-    assert cache.lookup(_key("AK1")) == ("https://old", True)
-    assert cache.lookup(_key("AK1")) == ("https://old", False)
+    service.advertised = [address]
+    client.cancel_query()
+    client.cancel_query()
+    assert service.calls == [
+        DISCOVERY,
+        (CELL_1, "CancelQuery"),
+        (CELL_1, "CancelQuery"),
+    ]
+    assert all(request.url.protocol == "https:" for request in service.requests)
 
 
-def test_an_endpoint_that_was_already_replaced_is_not_dropped() -> None:
-    cache = EndpointCache(Clock())
-    cache.store(_key("AK1"), "https://new", ttl=60 * MINUTE)
-    cache.discard(_key("AK1"), "https://old")
-    assert cache.lookup(_key("AK1")) == ("https://new", False)
+def test_an_unreadable_refresh_keeps_the_old_endpoint(
+    make_client: MakeClient, service: FakeTimestream, clock: Clock
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    service.calls.clear()
+
+    clock.now += 59 * MINUTE
+    service.discovery_replies = [Response(200, content=b"<html>proxy</html>")]
+    client.cancel_query()
+    assert service.calls == [DISCOVERY, (CELL_1, "CancelQuery")]
+
+
+def in_another_thread(call: Callable[[], Any]) -> Callable[[], None]:
+    def run() -> None:
+        with ThreadPoolExecutor(1) as pool:
+            pool.submit(call).result(timeout=5)
+
+    return run
+
+
+def test_calls_during_a_refresh_use_the_old_endpoint(
+    make_client: MakeClient, service: FakeTimestream, clock: Clock
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    service.calls.clear()
+
+    clock.now += 59 * MINUTE
+    service.meanwhile["DescribeEndpoints"] = in_another_thread(client.cancel_query)
+    client.cancel_query()
+    assert service.calls == [
+        DISCOVERY,
+        (CELL_1, "CancelQuery"),
+        (CELL_1, "CancelQuery"),
+    ]
+
+
+def test_calls_during_the_first_discovery_run_their_own(
+    make_client: MakeClient, service: FakeTimestream
+) -> None:
+    client = make_client()
+    service.meanwhile["DescribeEndpoints"] = in_another_thread(client.cancel_query)
+    client.cancel_query()
+    assert service.calls == [
+        DISCOVERY,
+        DISCOVERY,
+        (CELL_1, "CancelQuery"),
+        (CELL_1, "CancelQuery"),
+    ]
+
+
+def test_a_late_refresh_does_not_bring_back_a_replaced_endpoint(
+    make_client: MakeClient, service: FakeTimestream, clock: Clock
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    clock.now += 59 * MINUTE
+    service.calls.clear()
+
+    def move() -> None:
+        # The refresh already got cell 1 as its answer. Another call finds out about cell 2.
+        service.cell = CELL_2
+        in_another_thread(client.cancel_query)()
+
+    service.meanwhile["DescribeEndpoints"] = move
+    client.cancel_query()
+    client.cancel_query()
+    assert service.calls == [
+        DISCOVERY,
+        (CELL_1, "CancelQuery"),
+        DISCOVERY,
+        (CELL_2, "CancelQuery"),
+        (CELL_2, "CancelQuery"),
+        (CELL_2, "CancelQuery"),
+    ]
+
+
+def test_a_late_error_does_not_drop_the_new_endpoint(
+    make_client: MakeClient, service: FakeTimestream
+) -> None:
+    client = make_client()
+    client.cancel_query()
+    service.cell = CELL_2
+    service.calls.clear()
+
+    service.meanwhile["CancelQuery"] = in_another_thread(client.cancel_query)
+    client.cancel_query()
+    assert service.calls == [
+        (CELL_1, "CancelQuery"),
+        (CELL_1, "CancelQuery"),
+        DISCOVERY,
+        (CELL_2, "CancelQuery"),
+        (CELL_2, "CancelQuery"),
+    ]
 
 
 def test_the_least_recently_used_endpoint_is_dropped_first(
-    monkeypatch: pytest.MonkeyPatch,
+    make_client: MakeClient, service: FakeTimestream, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setattr(EndpointCache, "CAPACITY", 2)
-    cache = EndpointCache(Clock())
-    cache.store(_key("AK1"), "https://1", ttl=60 * MINUTE)
-    cache.store(_key("AK2"), "https://2", ttl=60 * MINUTE)
-    cache.lookup(_key("AK1"))
-    cache.store(_key("AK3"), "https://3", ttl=60 * MINUTE)
+    client = make_client()
+    for region in ("us-east-1", "us-east-2", "us-east-1", "us-west-2"):
+        client.cancel_query(region=region)
+    service.calls.clear()
 
-    assert cache.lookup(_key("AK1")) == ("https://1", False)
-    assert cache.lookup(_key("AK2")) == (None, True)
-    assert cache.lookup(_key("AK3")) == ("https://3", False)
+    client.cancel_query(region="us-east-1")
+    assert service.calls == [(CELL_1, "CancelQuery")]
+    client.cancel_query(region="us-east-2")
+    assert service.calls[1][1] == "DescribeEndpoints"

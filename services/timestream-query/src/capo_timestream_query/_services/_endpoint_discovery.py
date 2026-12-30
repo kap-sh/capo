@@ -3,10 +3,14 @@ from __future__ import annotations
 import threading
 import time
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Callable, TypeVar
 
-from capo_timestream_query._rule_engine._endpoint_runtime import EndpointError
+from capo_timestream_query._auth._providers import StaticAwsCredentialsProvider
+from capo_timestream_query._rule_engine._endpoint_runtime import (
+    EndpointError,
+    is_valid_host_label,
+)
 from capo_timestream_query._services._pipeline import (
     AsyncInterceptor,
     AsyncNextFn,
@@ -20,6 +24,7 @@ from capo_timestream_query._services._pipeline import (
     OperationResponse,
     logger,
 )
+from capo_timestream_query.errors import ServiceError
 from capo_timestream_query.errors.invalid_endpoint_exception import (
     InvalidEndpointException,
 )
@@ -72,15 +77,20 @@ class EndpointCache:
             endpoint.refresh_at = now + self.REFRESH_RETRY_DELAY
             return endpoint.url, True
 
-    def store(self, key: CacheKey, url: str, *, ttl: float) -> None:
-        """Cache a URL. ``ttl`` is in seconds."""
+    def store(self, key: CacheKey, url: str, *, ttl: float, old: str | None) -> str:
+        """Cache a URL in place of ``old`` and return the one to use. ``ttl`` is in seconds."""
         with self._lock:
+            current = self._endpoints.get(key)
+            if (current and current.url) != old:
+                # Another call dropped or replaced it meanwhile, so it knows better.
+                return current.url if current else url
             self._endpoints[key] = _CachedEndpoint(
                 url, refresh_at=self._clock() + ttl * self.REFRESH_AFTER
             )
             self._endpoints.move_to_end(key)
             if len(self._endpoints) > self.CAPACITY:
                 self._endpoints.popitem(last=False)
+            return url
 
     def discard(self, key: CacheKey, url: str) -> None:
         """Forget a URL that stopped working, unless another call has replaced it already."""
@@ -100,16 +110,25 @@ def _store_first(
     cache: EndpointCache,
     key: CacheKey,
     output: capo_timestream_query.types.describe_endpoints_response.DescribeEndpointsResponse,
+    old: str | None,
 ) -> str:
     if not output["endpoints"]:
         raise EndpointError("DescribeEndpoints returned no endpoints")
     # They come in order of priority.
     endpoint = output["endpoints"][0]
     address = endpoint["address"]
-    url = address if "://" in address else f"https://{address}"
-    cache.store(key, url, ttl=endpoint["cache_period_in_minutes"] * 60)
+    # Only a hostname, so that nothing in it can turn off HTTPS.
+    if not is_valid_host_label(address, allow_subdomains=True):
+        raise EndpointError(f"DescribeEndpoints returned an invalid address: {address}")
+    url = f"https://{address}"
     logger.debug("discovered endpoint %s", url, extra={"endpoint": url})
-    return url
+    return cache.store(key, url, ttl=endpoint["cache_period_in_minutes"] * 60, old=old)
+
+
+def _is_invalid_endpoint(exc: ServiceError) -> bool:
+    # The model says 421 and the API reference 400, so accept the error with any status,
+    # and 421 without the error.
+    return isinstance(exc, InvalidEndpointException) or exc.response.status == 421
 
 
 def _log_failed_refresh(url: str, exc: Exception) -> None:
@@ -140,26 +159,32 @@ def discover_endpoint(cache: EndpointCache) -> Interceptor[TInput, TOutput]:
             return next(request)
         access_key = None
         if options.credentials_provider is not None and not options.anonymous:
-            access_key = options.credentials_provider.resolve_identity()["access_key"]
+            # The provider can return other credentials the next time, so resolve them once
+            # for both requests. A retry asks the original provider again.
+            credentials = options.credentials_provider.resolve_identity()
+            access_key = credentials["access_key"]
+            options = replace(
+                options, credentials_provider=StaticAwsCredentialsProvider(credentials)
+            )
         key = _cache_key(options, access_key)
         url, must_discover = cache.lookup(key)
         if must_discover:
             try:
                 output, response = describe_endpoints(options, {})
                 response.close()
-                url = _store_first(cache, key, output)
+                url = _store_first(cache, key, output, old=url)
             except Exception as exc:
                 if url is None:
                     raise
                 _log_failed_refresh(url, exc)
         options.discovered_endpoint = url
         try:
-            return next(request)
-        except InvalidEndpointException as exc:
-            if url is not None:
+            return next(replace(request, options=options))
+        except ServiceError as exc:
+            if url is not None and _is_invalid_endpoint(exc):
                 cache.discard(key, url)
-            # The next attempt discovers a new endpoint.
-            exc.is_retryable = True
+                # The next attempt discovers a new endpoint.
+                exc.is_retryable = True
             raise
 
     return interceptor
@@ -184,27 +209,32 @@ def adiscover_endpoint(cache: EndpointCache) -> AsyncInterceptor[TInput, TOutput
             return await next(request)
         access_key = None
         if options.credentials_provider is not None and not options.anonymous:
-            identity = await options.credentials_provider.aresolve_identity()
-            access_key = identity["access_key"]
+            # The provider can return other credentials the next time, so resolve them once
+            # for both requests. A retry asks the original provider again.
+            credentials = await options.credentials_provider.aresolve_identity()
+            access_key = credentials["access_key"]
+            options = replace(
+                options, credentials_provider=StaticAwsCredentialsProvider(credentials)
+            )
         key = _cache_key(options, access_key)
         url, must_discover = cache.lookup(key)
         if must_discover:
             try:
                 output, response = await async_describe_endpoints(options, {})
                 await response.aclose()
-                url = _store_first(cache, key, output)
+                url = _store_first(cache, key, output, old=url)
             except Exception as exc:
                 if url is None:
                     raise
                 _log_failed_refresh(url, exc)
         options.discovered_endpoint = url
         try:
-            return await next(request)
-        except InvalidEndpointException as exc:
-            if url is not None:
+            return await next(replace(request, options=options))
+        except ServiceError as exc:
+            if url is not None and _is_invalid_endpoint(exc):
                 cache.discard(key, url)
-            # The next attempt discovers a new endpoint.
-            exc.is_retryable = True
+                # The next attempt discovers a new endpoint.
+                exc.is_retryable = True
             raise
 
     return interceptor
